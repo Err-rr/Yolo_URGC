@@ -1,0 +1,32 @@
+import { useState } from 'react';
+import Sidebar from './components/Sidebar';
+import Dashboard from './components/Dashboard';
+import CommunityForum from './components/CommunityForum';
+import Analysis from './components/Analysis';
+import Settings from './components/Settings';
+import Policy from './components/Policy';
+
+
+function App() {
+ const [activeView, setActiveView] = useState<
+  'dashboard' | 'analysis' | 'community' | 'settings' | 'policy'
+>('dashboard');
+
+
+  return (
+    <div className="min-h-screen bg-zinc-950">
+      <Sidebar activeView={activeView} onViewChange={setActiveView} />
+
+      <div className="pl-20">
+        {activeView === 'dashboard' && <Dashboard />}
+        {activeView === 'analysis' && <Analysis />}
+        {activeView === 'community' && <CommunityForum />}
+        {activeView === 'settings' && <Settings />}
+        {activeView === 'policy' && <Policy />}
+
+      </div>
+    </div>
+  );
+}
+
+export default App;
